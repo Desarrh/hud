@@ -1,0 +1,32 @@
+[package]
+name = "hud"
+version = "0.1.0"
+edition = "2024"
+description = "Overlay en jeu ultra-léger : images par seconde (ETW), GPU, CPU, RAM, heure, ping"
+license = "MIT"
+
+[[bin]]
+name = "Hud"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socle = { git = "https://github.com/Desarrh/socle", tag = "v0.1.6", default-features = false, features = ["settings", "crash", "instance", "testmode"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_System_Diagnostics_Etw", "Win32_System_Performance", "Win32_System_Registry", "Win32_System_Time", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", "Win32_System_ProcessStatus", "Win32_System_Console", "Win32_UI_HiDpi"] }
+
+[dev-dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Media", "Win32_System_LibraryLoader", "Win32_System_Performance", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+opt-level = "s"
+
+[build-dependencies]
+winresource = "0.1.34"
