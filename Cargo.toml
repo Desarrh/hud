@@ -3,7 +3,7 @@ name = "hud"
 version = "0.1.0"
 edition = "2024"
 description = "Overlay en jeu ultra-léger : images par seconde (ETW), GPU, CPU, RAM, heure, ping"
-license = "MIT"
+license = "GPL-3.0-or-later"
 
 [[bin]]
 name = "Hud"

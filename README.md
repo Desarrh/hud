@@ -18,4 +18,4 @@ Without them, everything else works and the FPS line reads "— (droits ETW)".
 
 **Ping** is an ICMP round trip to a configurable host (default `1.1.1.1`), shown next to the value. It is not the game server latency: reading a TCP connection's RTT needs admin, and games mostly use UDP, whose latency Windows does not measure.
 
-License: MIT.
+License: GPL-3.0-or-later.
